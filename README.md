@@ -7,7 +7,7 @@ Integers and rationals of any size, for [sysl](https://github.com/sysl-lang/sysl
 
 ```
 dependencies {
-  gmp { git = "github.com/sysl-lang/gmp", version = "0.1.0" }
+  gmp { git = "github.com/sysl-lang/gmp", version = "0.2.0" }
 }
 ```
 
@@ -89,7 +89,7 @@ and the layer above reads them the same way.
   `power`, `fibonacci`/`fibonacci2`, `lucas`/`lucas2`; `to_long`, `to_ulong`, `to_int`,
   `low_ulong`, `to_real`, `to_real_exp`, `to_string_base`, `to_bytes_be`/`_le`, `bit_length`,
   `size_in_base`, `limb_count`, `limb`, `sign`, `is_zero`, `is_negative`, `is_odd`, `is_even`;
-  `compare` and `compare_abs` against `Int`, `long`/`ulong` and `real`; `abs`, `pow`, `pow_mod`,
+  `compare` and `compare_abs` against `Int`, `long`/`ulong` and `real`, each answering `Order`; `abs`, `pow`, `pow_mod`,
   `pow_mod_secure`, `sqrt`, `sqrt_rem`, `root`, `root_rem`, `is_perfect_square`,
   `is_perfect_power`; `div_floor`, `div_ceil`, `rem_floor`, `rem_ceil`, `modulo`, `div_exact`,
   `div_rem`, `div_rem_floor`, `div_rem_ceil`, `checked_div`, `checked_rem`, `mod_ulong`,
@@ -101,7 +101,7 @@ and the layer above reads them the same way.
   `as_mpz` for C. `Eq`, `Ord`, `Hash`, `Display` (honouring width) and `Debug`.
 - **`Rat`**: `of`, `from`, `from_real`, `parse`, `num`, `den`, `sign`, `is_zero`, `is_integer`,
   `to_real`, `to_string_base`, `abs`, `inv`, `mul_pow2`, `div_pow2`, `floor`, `ceil`, `trunc`,
-  `compare`, `copy`, `as_mpq`; `+ - * /` with a `Rat` or a `long`, unary `-`; `Eq`, `Ord`, `Hash`,
+  `compare` (against `Rat`, `Int` or num/den, answering `Order`), `copy`, `as_mpq`; `+ - * /` with a `Rat` or a `long`, unary `-`; `Eq`, `Ord`, `Hash`,
   `Display`, `Debug`.
 - **`Random`** (a `&Random`): `new`, `mersenne`, `congruential`, `congruential_of_size`, `copy`,
   `reseed`, `bits`, `below`, `sparse_bits`, `word_bits`, `word_below`, `as_randstate`. Not for

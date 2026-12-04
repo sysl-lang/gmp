@@ -315,20 +315,19 @@ struct Int
 
     // ## Comparing
 
-    // Negative, zero or positive as `self` is less than, equal to or greater than `other`.
-    compare(self, other: Int) -> int = sgn(c.mpz_cmp(self.as_mpz(), other.as_mpz()))
-
-    compare(self, other: long) -> int = sgn(c.mpz_cmp_si(self.as_mpz(), other))
+    // `compare` against another `Int` is `Ord`'s own; these answer `Less`, `Equal` or `Greater`
+    // as `self` is less than, equal to or greater than `other`.
+    compare(self, other: long) -> Order = order_of(c.mpz_cmp_si(self.as_mpz(), other))
 
     // A NaN compares as GMP leaves it, which is undefined; do not ask.
-    compare(self, other: real) -> int = sgn(c.mpz_cmp_d(self.as_mpz(), other))
+    compare(self, other: real) -> Order = order_of(c.mpz_cmp_d(self.as_mpz(), other))
 
     // As `compare`, on the magnitudes.
-    compare_abs(self, other: Int) -> int = sgn(c.mpz_cmpabs(self.as_mpz(), other.as_mpz()))
+    compare_abs(self, other: Int) -> Order = order_of(c.mpz_cmpabs(self.as_mpz(), other.as_mpz()))
 
-    compare_abs(self, other: ulong) -> int = sgn(c.mpz_cmpabs_ui(self.as_mpz(), other))
+    compare_abs(self, other: ulong) -> Order = order_of(c.mpz_cmpabs_ui(self.as_mpz(), other))
 
-    compare_abs(self, other: real) -> int = sgn(c.mpz_cmpabs_d(self.as_mpz(), other))
+    compare_abs(self, other: real) -> Order = order_of(c.mpz_cmpabs_d(self.as_mpz(), other))
 
     // ## Arithmetic
 
@@ -711,7 +710,7 @@ end Int
 
 private is_space(b: u8) -> bool = b == u8(' ') || (b >= 9 && b <= 13)
 
-private sgn(v: i32) -> int = if v < 0 then -1 elif v > 0 then 1 else 0
+private[gmp] order_of(v: i32) -> Order = if v < 0 then Order.Less elif v > 0 then Order.Greater else Order.Equal
 
 private[gmp] div_by_zero() -> never = panic("Int division by zero")
 
@@ -847,6 +846,7 @@ impl Eq for Int
 
 impl Ord for Int
     lt(self, rhs: Int) -> bool = c.mpz_cmp(self.as_mpz(), rhs.as_mpz()) < 0
+    override compare(self, rhs: Int) -> Order = order_of(c.mpz_cmp(self.as_mpz(), rhs.as_mpz()))
 
 // Equal values hash equally: the sign and the limbs in use, nothing past them.
 impl Hash for Int

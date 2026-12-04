@@ -199,18 +199,16 @@ struct Rat
     ceil(self) -> Int = self.num.div_ceil(self.den)
     trunc(self) -> Int = self.num / self.den
 
-    // Negative, zero or positive as `self` is less than, equal to or greater than `other`.
-    compare(self, other: Rat) -> int = sgn32(c.mpq_cmp(self.as_mpq(), other.as_mpq()))
-    compare(self, other: Int) -> int = sgn32(c.mpq_cmp_z(self.as_mpq(), other.as_mpz()))
+    // `compare` against another `Rat` is `Ord`'s own; these answer `Less`, `Equal` or `Greater`
+    // as `self` is less than, equal to or greater than the argument.
+    compare(self, other: Int) -> Order = order_of(c.mpq_cmp_z(self.as_mpq(), other.as_mpz()))
 
     // Against num/den, with `den` non-zero (zero stops the program).
-    compare(self, num: long, den: ulong) -> int
+    compare(self, num: long, den: ulong) -> Order
         if den == 0 then rat_by_zero()
-        sgn32(c.mpq_cmp_si(self.as_mpq(), num, den))
+        order_of(c.mpq_cmp_si(self.as_mpq(), num, den))
     end compare
 end Rat
-
-private sgn32(v: i32) -> int = if v < 0 then -1 elif v > 0 then 1 else 0
 
 private rat_by_zero() -> never = panic("Rat division by zero")
 
@@ -259,6 +257,7 @@ impl Eq for Rat
 
 impl Ord for Rat
     lt(self, rhs: Rat) -> bool = c.mpq_cmp(self.as_mpq(), rhs.as_mpq()) < 0
+    override compare(self, rhs: Rat) -> Order = order_of(c.mpq_cmp(self.as_mpq(), rhs.as_mpq()))
 
 impl Hash for Rat
     hash(self) -> u64 = (self.num.hash() *% 0x100000001b3) ^ self.den.hash()
