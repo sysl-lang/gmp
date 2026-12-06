@@ -19,7 +19,7 @@ package {
   version = "0.2.0"
 
   // The compiler this was written against and the only one it is known to build with.
-  sysl = "0.15.0"
+  sysl = "0.16.0"
 }
 
 // `heap` because every `Int`, `Rat` and `Random` is a counted box whose destructor frees GMP's
