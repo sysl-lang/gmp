@@ -1,10 +1,10 @@
 // GMP for sysl: integers and rationals of any size, bound to the library the machine has.
 //
 //     dependencies {
-//       gmp { git = "github.com/sysl-lang/gmp", version = "0.2.0" }
+//       gmp { git = "github.com/sysl-lang/gmp", version = "0.2.1" }
 //     }
 //
-// The coordinate is identity rather than a URL, and the version is the tag `v0.2.0` here. The module
+// The coordinate is identity rather than a URL, and the version is the tag `v0.2.1` here. The module
 // a program imports is `sh.sysl.gmp`.
 //
 // **GMP has to be installed, and so do its headers.** It is not vendored: GMP's speed is its
@@ -16,7 +16,7 @@
 
 package {
   name    = "gmp"
-  version = "0.2.0"
+  version = "0.2.1"
 
   // The compiler this was written against and the only one it is known to build with.
   sysl = "0.16.0"

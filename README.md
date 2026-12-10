@@ -17,11 +17,11 @@ import sh.sysl.gmp.*
 val n = Int.factorial(100)
 val p = Int.power(2, 127) - 1
 
-print(n / Int.factorial(98))                         // 9900
-print(p.is_probable_prime())                         // ProbablyPrime
-print(Int.of(3).pow_mod(p - 1, p).unwrap())          // 1
-print(Int.parse("ff", 16).unwrap() + 1)              // 256
-print(Rat.of(1, 3) + Rat.of(1, 6))                   // 1/2
+println(n / Int.factorial(98))                       // 9900
+println(p.is_probable_prime())                       // ProbablyPrime
+println(Int.of(3).pow_mod(p - 1, p).unwrap())        // 1
+println(Int.parse("ff", 16).unwrap() + 1)            // 256
+println(Rat.of(1, 3) + Rat.of(1, 6))                 // 1/2
 ```
 
 `Int` is an integer with no size limit and every operator a built-in integer has (`+ - * / %`,

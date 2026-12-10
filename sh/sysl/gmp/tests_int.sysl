@@ -116,15 +116,15 @@ display_spec()
 
 @test("Int base 1 stops the program", should_trap: "is not 2 to 62")
 render_bad_base()
-    print(Int.of(5).to_string_base(1))
+    println(Int.of(5).to_string_base(1))
 
 @test("Int base 63 stops the program", should_trap: "is not 2 to 62")
 render_base_too_big()
-    print(Int.of(5).to_string_base(63))
+    println(Int.of(5).to_string_base(63))
 
 @test("size_in_base outside 2 to 62 stops the program", should_trap: "is not 2 to 62")
 size_bad_base()
-    print(Int.of(5).size_in_base(0))
+    println(Int.of(5).size_in_base(0))
 
 @test("bytes round-trip in both orders, magnitude only")
 bytes_round_trip()
@@ -259,31 +259,31 @@ checked_division()
 
 @test("Int / zero stops the program", should_trap: "Int division by zero")
 div_by_zero_int()
-    print(Int.of(1) / Int.of(0))
+    println(Int.of(1) / Int.of(0))
 
 @test("Int / 0 as a long stops the program", should_trap: "Int division by zero")
 div_by_zero_long()
-    print(Int.of(1) / 0)
+    println(Int.of(1) / 0)
 
 @test("Int % zero stops the program", should_trap: "Int division by zero")
 rem_by_zero()
-    print(Int.of(1) % Int.of(0))
+    println(Int.of(1) % Int.of(0))
 
 @test("Int % 0 as a long stops the program", should_trap: "Int division by zero")
 rem_by_zero_long()
-    print(Int.of(1) % 0)
+    println(Int.of(1) % 0)
 
 @test("div_floor by zero stops the program", should_trap: "Int division by zero")
 div_floor_by_zero()
-    print(Int.of(1).div_floor(Int.of(0)))
+    println(Int.of(1).div_floor(Int.of(0)))
 
 @test("div_rem by zero stops the program", should_trap: "Int division by zero")
 div_rem_by_zero()
-    print(Int.of(1).div_rem(Int.of(0)))
+    println(Int.of(1).div_rem(Int.of(0)))
 
 @test("mod_ulong by zero stops the program", should_trap: "Int division by zero")
 mod_ulong_by_zero()
-    print(Int.of(1).mod_ulong(0))
+    println(Int.of(1).mod_ulong(0))
 
 @test("div_assign by zero stops the program", should_trap: "Int division by zero")
 div_assign_by_zero()

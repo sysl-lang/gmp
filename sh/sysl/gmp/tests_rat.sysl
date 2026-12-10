@@ -20,7 +20,7 @@ of_canonical()
 
 @test("Rat.of with a zero denominator stops the program", should_trap: "Rat division by zero")
 of_zero_den()
-    print(q(1, 0))
+    println(q(1, 0))
 
 @test("from answers None for a zero denominator")
 from_cases()
@@ -73,11 +73,11 @@ harmonic()
 
 @test("Rat / zero stops the program", should_trap: "Rat division by zero")
 div_zero()
-    print(q(1) / q(0))
+    println(q(1) / q(0))
 
 @test("Rat / 0 as a long stops the program", should_trap: "Rat division by zero")
 div_zero_long()
-    print(q(1) / 0)
+    println(q(1) / 0)
 
 @test("inv, abs and the power-of-two scalings")
 rat_unary()
@@ -118,7 +118,7 @@ ordering()
 
 @test("compare with a zero denominator stops the program", should_trap: "Rat division by zero")
 compare_zero_den()
-    print(q(1).compare(1, 0))
+    println(q(1).compare(1, 0))
 
 @test("rendering in bases, and through Display with a width")
 rendering()
@@ -129,7 +129,7 @@ rendering()
 
 @test("Rat base 1 stops the program", should_trap: "is not 2 to 62")
 rat_bad_base()
-    print(q(1).to_string_base(1))
+    println(q(1).to_string_base(1))
 
 @test("copies are independent and equal values hash equally")
 copy_hash()
@@ -201,15 +201,15 @@ random_congruential()
 
 @test("below a bound that is not positive stops the program", should_trap: "positive bound")
 random_below_zero()
-    print(Random.new().below(Int.of(0)))
+    println(Random.new().below(Int.of(0)))
 
 @test("word_bits past 64 stops the program", should_trap: "at most 64 bits")
 random_word_bits_too_many()
-    print(Random.new().word_bits(65))
+    println(Random.new().word_bits(65))
 
 @test("word_below zero stops the program", should_trap: "positive bound")
 random_word_below_zero()
-    print(Random.new().word_below(0))
+    println(Random.new().word_below(0))
 
 @test("version and limb_bits describe the library linked")
 library_facts()
