@@ -19,8 +19,7 @@ module sh.sysl.gmp
 import sh.sysl.gmp.c
 import sysl.text.{cstring, from_utf8_unchecked}
 import sysl.buf.{Buf, buf}
-import sysl.slices.as_ptr
-import sysl.raw.ptr_cast
+import sysl.slices.{as_ptr, as_mut_ptr}
 
 // The one owner of an `mpz_t`. Only ever held as `&Limbs`, inside an `Int`.
 private[gmp] struct Limbs
@@ -118,14 +117,14 @@ struct Int
     // The non-negative integer whose magnitude is `bytes`, most significant byte first.
     from_bytes_be(bytes: []const u8) -> Int
         val r = Int.fresh()
-        if bytes.len > 0 then c.mpz_import(r.as_mpz(), bytes.len, 1, 1, 1, 0, ptr_cast(as_ptr(bytes)))
+        if bytes.len > 0 then c.mpz_import(r.as_mpz(), bytes.len, 1, 1, 1, 0, as_ptr(bytes))
         r
     end from_bytes_be
 
     // The non-negative integer whose magnitude is `bytes`, least significant byte first.
     from_bytes_le(bytes: []const u8) -> Int
         val r = Int.fresh()
-        if bytes.len > 0 then c.mpz_import(r.as_mpz(), bytes.len, -1, 1, -1, 0, ptr_cast(as_ptr(bytes)))
+        if bytes.len > 0 then c.mpz_import(r.as_mpz(), bytes.len, -1, 1, -1, 0, as_ptr(bytes))
         r
     end from_bytes_le
 
@@ -261,7 +260,7 @@ struct Int
 
         for _ in 0..<n do out.push(0)
 
-        c.mpz_get_str(as_ptr(out.view()), base, self.as_mpz())
+        c.mpz_get_str(as_mut_ptr(out.view_mut()), base, self.as_mpz())
 
         var len: usize = 0
         while out[len] != 0 do len += 1
@@ -285,7 +284,7 @@ struct Int
         for _ in 0..<n do out.push(0)
 
         var count: usize = 0
-        c.mpz_export(as_ptr(out.view()), &count, order, 1, order, 0, self.as_mpz())
+        c.mpz_export(as_mut_ptr(out.view_mut()), &count, order, 1, order, 0, self.as_mpz())
         out.truncate(count)
         out
     end export_bytes

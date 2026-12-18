@@ -12,7 +12,7 @@ module sh.sysl.gmp
 import sh.sysl.gmp.c
 import sysl.text.{cstring, from_utf8_unchecked}
 import sysl.buf.{Buf, buf}
-import sysl.slices.as_ptr
+import sysl.slices.as_mut_ptr
 
 private[gmp] struct Fraction
     q: c.Mpq
@@ -149,7 +149,7 @@ struct Rat
 
         for _ in 0..<n do out.push(0)
 
-        c.mpq_get_str(as_ptr(out.view()), base, self.as_mpq())
+        c.mpq_get_str(as_mut_ptr(out.view_mut()), base, self.as_mpq())
 
         var len: usize = 0
         while out[len] != 0 do len += 1
